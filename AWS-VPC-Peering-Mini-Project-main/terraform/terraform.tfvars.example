@@ -1,0 +1,32 @@
+# -----------------------------------------------------------------------------
+# terraform.tfvars.example
+# -----------------------------------------------------------------------------
+# Copy this file to `terraform.tfvars` in the same folder and replace the
+# placeholder values before running `terraform plan` or `terraform apply`.
+#
+# In Windows PowerShell:
+#   Copy-Item terraform.tfvars.example terraform.tfvars
+#
+# NEVER commit `terraform.tfvars` with sensitive details to public GitHub or ZIPs.
+# -----------------------------------------------------------------------------
+
+# AWS region (Asia Pacific - Sydney)
+aws_region        = "ap-southeast-2"
+availability_zone = "ap-southeast-2a"
+
+# Name of your EC2 Key Pair created in AWS EC2 Console (ap-southeast-2)
+# Example: "vpc-peering-key" (without .pem extension)
+key_name = "REPLACE_WITH_YOUR_KEY_PAIR_NAME"
+
+# Your current laptop public IPv4 address with /32 suffix.
+# Find it in PowerShell with:
+#   (Invoke-RestMethod -Uri "https://checkip.amazonaws.com").Trim() + "/32"
+# Example: "203.0.113.25/32"
+my_public_ip = "203.0.113.25/32"
+
+# Free Tier eligible instance type (check your AWS account Free Tier terms: t3.micro or t2.micro)
+instance_type = "t3.micro"
+
+# Set to `false` on first apply ONLY if you want to test pre-peering failure (Test 3),
+# then set back to `true` and re-apply for Test 4+.
+enable_peering_routes = true

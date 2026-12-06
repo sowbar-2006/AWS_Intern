@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-ssh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-peer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="780" fill="#f8fafc"/>
+
+  <!-- Title Bar -->
+  <rect x="0" y="0" width="1280" height="68" fill="#0f172a"/>
+  <text x="32" y="31" font-size="20" font-weight="700" fill="#ffffff">AWS VPC Peering Mini Project — System Architecture</text>
+  <text x="32" y="53" font-size="13" fill="#94a3b8">Region: Asia Pacific (Sydney) ap-southeast-2  |  Private Inter-VPC Communication + Secure Bastion ProxyJump SSH</text>
+
+  <!-- Legend Box -->
+  <rect x="815" y="12" width="435" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+  <line x1="835" y1="34" x2="880" y2="34" stroke="#3b82f6" stroke-width="3" stroke-dasharray="7,4"/>
+  <text x="890" y="38" font-size="12" font-weight="600" fill="#e2e8f0">SSH Admin Traffic (TCP 22)</text>
+  <line x1="1065" y1="34" x2="1110" y2="34" stroke="#10b981" stroke-width="3"/>
+  <text x="1120" y="38" font-size="12" font-weight="600" fill="#e2e8f0">Private App / ICMP</text>
+
+  <!-- AWS Cloud Outer Container -->
+  <rect x="285" y="92" width="965" height="630" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="305" y="120" font-size="15" font-weight="700" fill="#0f172a">AWS Cloud — Region: ap-southeast-2 (Sydney)</text>
+
+  <!-- User Laptop -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="155" width="185" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="122" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">User Laptop</text>
+    <text x="122" y="207" text-anchor="middle" font-size="12" fill="#334155">(Windows PowerShell)</text>
+    <rect x="48" y="222" width="149" height="60" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="122" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Private Key (.pem)</text>
+    <text x="122" y="258" text-anchor="middle" font-size="11" fill="#1e40af">Stored Locally Only</text>
+    <text x="122" y="273" text-anchor="middle" font-size="10" fill="#475569">My Public IP (/32)</text>
+  </g>
+
+  <!-- Internet Cloud -->
+  <g filter="url(#shadow)">
+    <ellipse cx="122" cy="405" rx="82" ry="44" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="122" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Public Internet</text>
+    <text x="122" y="420" text-anchor="middle" font-size="11" fill="#64748b">Allowed ONLY to Bastion</text>
+  </g>
+
+  <!-- VPC A Container -->
+  <rect x="310" y="142" width="415" height="555" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="310" y="142" width="415" height="38" rx="12" fill="#16a34a"/>
+  <text x="328" y="166" font-size="14" font-weight="700" fill="#ffffff">VPC A: ewb-vpc-a  (CIDR: 10.10.0.0/16)</text>
+
+  <!-- Internet Gateway -->
+  <g filter="url(#shadow)">
+    <rect x="255" y="225" width="120" height="72" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="315" y="251" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">Internet Gateway</text>
+    <text x="315" y="269" text-anchor="middle" font-size="11" fill="#c2410c">ewb-vpc-a-igw</text>
+    <text x="315" y="285" text-anchor="middle" font-size="10" fill="#7c2d12">(VPC A Only)</text>
+  </g>
+
+  <!-- Public Subnet A -->
+  <rect x="395" y="200" width="310" height="190" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="410" y="222" font-size="13" font-weight="700" fill="#155e75">Public Subnet A  (10.10.1.0/24)</text>
+  <text x="410" y="239" font-size="11" fill="#0e7490">Route Table: ewb-public-rt-a (0.0.0.0/0 -> IGW, 10.20.0.0/16 -> PCX)</text>
+
+  <!-- Bastion Host Box -->
+  <g filter="url(#shadow)">
+    <rect x="430" y="255" width="240" height="118" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="430" y="255" width="240" height="28" rx="8" fill="#0284c7"/>
+    <text x="550" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Bastion Host (Amazon Linux)</text>
+    <text x="445" y="302" font-size="12" font-weight="600" fill="#0f172a">Private IP: 10.10.1.10</text>
+    <text x="445" y="320" font-size="11" fill="#475569">Public IP: Assigned by AWS</text>
+    <text x="445" y="338" font-size="11" fill="#1d4ed8">SG: ewb-bastion-sg</text>
+    <text x="445" y="354" font-size="10.5" fill="#334155">Inbound: SSH 22 from My IP/32 only</text>
+  </g>
+
+  <!-- Private Subnet A -->
+  <rect x="340" y="425" width="365" height="250" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="355" y="448" font-size="13" font-weight="700" fill="#334155">Private Subnet A  (10.10.2.0/24)</text>
+  <text x="355" y="465" font-size="11" fill="#475569">Route Table: ewb-private-rt-a (No IGW | 10.20.0.0/16 -> PCX)</text>
+
+  <!-- App-A Box -->
+  <g filter="url(#shadow)">
+    <rect x="385" y="488" width="275" height="145" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect x="385" y="488" width="275" height="28" rx="8" fill="#0f766e"/>
+    <text x="522" y="507" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">App-A Server (Private EC2)</text>
+    <text x="400" y="535" font-size="12" font-weight="600" fill="#0f172a">Private IP: 10.10.2.10</text>
+    <text x="400" y="553" font-size="11" fill="#dc2626">Public IP: None (No Internet Access)</text>
+    <text x="400" y="573" font-size="11" font-weight="600" fill="#0f766e">SG: ewb-app-a-sg</text>
+    <text x="400" y="590" font-size="10.5" fill="#334155">- Inbound SSH (22) from 10.10.1.10/32</text>
+    <text x="400" y="606" font-size="10.5" fill="#334155">- Inbound ICMP Echo from 10.20.1.10/32</text>
+  </g>
+
+  <!-- VPC Peering Connection Badge -->
+  <g filter="url(#shadow)">
+    <rect x="742" y="470" width="116" height="86" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <text x="800" y="497" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">VPC Peering</text>
+    <text x="800" y="514" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">Connection</text>
+    <text x="800" y="532" text-anchor="middle" font-size="10" fill="#78350f">AWS Private</text>
+    <text x="800" y="545" text-anchor="middle" font-size="10" fill="#78350f">Backbone (pcx)</text>
+  </g>
+
+  <!-- VPC B Container -->
+  <rect x="875" y="142" width="355" height="555" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.2"/>
+  <rect x="875" y="142" width="355" height="38" rx="12" fill="#7c3aed"/>
+  <text x="893" y="166" font-size="14" font-weight="700" fill="#ffffff">VPC B: ewb-vpc-b  (CIDR: 10.20.0.0/16)</text>
+
+  <!-- No Internet Gateway Notice -->
+  <rect x="905" y="205" width="295" height="52" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="1052" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">NO Internet Gateway in VPC B</text>
+  <text x="1052" y="245" text-anchor="middle" font-size="11" fill="#7f1d1d">Completely isolated from the public internet</text>
+
+  <!-- Private Subnet B -->
+  <rect x="900" y="425" width="305" height="250" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="915" y="448" font-size="13" font-weight="700" fill="#334155">Private Subnet B  (10.20.1.0/24)</text>
+  <text x="915" y="465" font-size="11" fill="#475569">Route Table: ewb-private-rt-b (10.10.0.0/16 -> PCX)</text>
+
+  <!-- App-B Box -->
+  <g filter="url(#shadow)">
+    <rect x="918" y="488" width="270" height="145" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+    <rect x="918" y="488" width="270" height="28" rx="8" fill="#6d28d9"/>
+    <text x="1053" y="507" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">App-B Server (Private EC2)</text>
+    <text x="933" y="535" font-size="12" font-weight="600" fill="#0f172a">Private IP: 10.20.1.10</text>
+    <text x="933" y="553" font-size="11" fill="#dc2626">Public IP: None (No Internet Access)</text>
+    <text x="933" y="573" font-size="11" font-weight="600" fill="#6d28d9">SG: ewb-app-b-sg</text>
+    <text x="933" y="590" font-size="10.5" fill="#334155">- Inbound SSH (22) from 10.10.1.10/32</text>
+    <text x="933" y="606" font-size="10.5" fill="#334155">- Inbound ICMP Echo from 10.10.2.10/32</text>
+  </g>
+
+  <!-- Traffic Arrows -->
+  <!-- 1. Laptop -> Internet -> IGW -> Bastion (SSH Admin) -->
+  <path d="M 122 300 L 122 355" fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow-ssh)"/>
+  <path d="M 204 405 L 235 405 L 235 262 L 250 262" fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow-ssh)"/>
+  <path d="M 375 262 L 424 262 L 424 300 L 428 300" fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow-ssh)"/>
+
+  <!-- 2. Bastion -> App-A (SSH Admin) -->
+  <path d="M 522 373 L 522 482" fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow-ssh)"/>
+  <rect x="462" y="397" width="122" height="20" rx="4" fill="#dbeafe"/>
+  <text x="523" y="411" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">SSH ProxyJump (22)</text>
+
+  <!-- 3. Bastion -> Peering -> App-B (SSH Admin) -->
+  <path d="M 670 315 L 800 315 L 800 464" fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow-ssh)"/>
+  <path d="M 858 505 L 892 505 L 892 510 L 912 510" fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow-ssh)"/>
+  <rect x="735" y="293" width="130" height="20" rx="4" fill="#dbeafe"/>
+  <text x="800" y="307" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">SSH via Peering (22)</text>
+
+  <!-- 4. App-A <-> Peering <-> App-B (Private ICMP / App Traffic) -->
+  <path d="M 664 565 L 736 565 L 736 535 L 740 535" fill="none" stroke="#059669" stroke-width="3.2" marker-start="url(#arrow-peer)"/>
+  <path d="M 858 535 L 892 535 L 892 565 L 913 565" fill="none" stroke="#059669" stroke-width="3.2" marker-end="url(#arrow-peer)"/>
+  <rect x="742" y="566" width="116" height="34" rx="4" fill="#d1fae5" stroke="#10b981"/>
+  <text x="800" y="581" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">ICMP Ping</text>
+  <text x="800" y="594" text-anchor="middle" font-size="10" fill="#047857">10.10.2.10 &lt;-&gt; 10.20.1.10</text>
+
+  <!-- Footer Note -->
+  <text x="32" y="752" font-size="12" fill="#475569">Note: Private keys (.pem) remain strictly on the User Laptop via OpenSSH ProxyJump (-J). Neither App-A nor App-B is directly reachable from the Internet.</text>
+</svg>

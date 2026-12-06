@@ -1,0 +1,46 @@
+# =============================================================================
+# Windows OpenSSH Configuration Example (`%USERPROFILE%\.ssh\config`)
+# =============================================================================
+# HOW TO USE ON WINDOWS:
+#   1. Save your AWS PEM key in:  C:\Users\<YourUsername>\.ssh\my-aws-key.pem
+#   2. Copy this file to:         C:\Users\<YourUsername>\.ssh\config
+#      (Notice there is NO .txt extension on the `config` file!)
+#   3. Replace:
+#        - <BASTION_PUBLIC_IP> with the Bastion Public IP from `terraform output`
+#        - <YOUR_PEM_FILE_NAME> with your actual .pem file name
+#   4. Connect using simple commands in PowerShell:
+#        ssh bastion
+#        ssh app-a
+#        ssh app-b
+#
+# SECURITY NOTE:
+#   Using `ProxyJump bastion` keeps your private `.pem` key safely on your
+#   Windows laptop. You NEVER copy the `.pem` file onto the Bastion server!
+# =============================================================================
+
+# 1. Bastion Host (Public Subnet A in VPC A)
+Host bastion
+    HostName <BASTION_PUBLIC_IP>
+    User ec2-user
+    IdentityFile ~/.ssh/<YOUR_PEM_FILE_NAME>.pem
+    IdentitiesOnly yes
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+
+# 2. App-A Private Server (Private Subnet A in VPC A)
+Host app-a
+    HostName 10.10.2.10
+    User ec2-user
+    ProxyJump bastion
+    IdentityFile ~/.ssh/<YOUR_PEM_FILE_NAME>.pem
+    IdentitiesOnly yes
+    ServerAliveInterval 60
+
+# 3. App-B Private Server (Private Subnet B in VPC B, reached over VPC Peering)
+Host app-b
+    HostName 10.20.1.10
+    User ec2-user
+    ProxyJump bastion
+    IdentityFile ~/.ssh/<YOUR_PEM_FILE_NAME>.pem
+    IdentitiesOnly yes
+    ServerAliveInterval 60

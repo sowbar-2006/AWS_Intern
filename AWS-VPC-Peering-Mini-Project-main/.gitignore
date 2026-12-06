@@ -1,0 +1,26 @@
+# Terraform state & local provider binaries
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Variable files that may contain your IP or local settings
+*.tfvars
+!terraform.tfvars.example
+
+# Private SSH keys and AWS credentials (NEVER commit or share these!)
+*.pem
+*.ppk
+*.key
+.aws/
+credentials
+
+# OS & ZIP artifacts
+.DS_Store
+Thumbs.db
+*.zip
